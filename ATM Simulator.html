@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let balance = 10000; 
+        let correctPIN = 5555 
+        function withdraw(amount) {
+            if (amount <= balance) {
+                balance -= amount;
+                console.log("Withdrawal successful! Remaining balance: " + balance);
+            } else {
+                console.log("Insufficient balance!");
+            }
+        }
+        let attempts =0;
+        while (attempts < 3) {
+            let pin = parseInt(prompt("Enter your PIN:"));
+            if (pin=== correctPIN) {
+                let amount = parseInt(prompt("Enter withdrawal amount:"));
+                withdraw(amount);
+                break;
+            } else {
+                console.log("Incorrect PIN. Try again.");
+                attempts++;
+            }
+            if (attempts===3) {
+                console.log("Your account is locked due to 3 wrong attempts!");
+            }
+        }
+    </script>
+</body>
+</html>
